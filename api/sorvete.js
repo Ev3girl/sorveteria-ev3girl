@@ -102,12 +102,18 @@ const frases = [
 ];
 
 module.exports = (req, res) => {
-  // Evita que serviços intermediários guardem a resposta e repitam o mesmo sorteio.
   res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate");
   res.setHeader("Pragma", "no-cache");
   res.setHeader("Expires", "0");
   res.setHeader("Content-Type", "text/plain; charset=utf-8");
 
+  const usuario = typeof req.query.user === "string"
+    ? req.query.user
+    : "alguém";
+
   const indice = Math.floor(Math.random() * frases.length);
-  res.status(200).send(frases[indice]);
+
+  const resultado = frases[indice].replaceAll("@user", usuario);
+
+  res.status(200).send(resultado);
 };
